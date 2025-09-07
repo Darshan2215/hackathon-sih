@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Signup</title>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Quicksand', sans-serif; }
+
+    body, html {
+      height: 100%;
+      background: linear-gradient(135deg, #ff6a00, #ee0979);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    /* 🔹 Intro overlay */
+    #intro {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: black;
+      display: flex; justify-content: center; align-items: center;
+      z-index: 9999;
+    }
+    #intro video {
+      width: 100%; height: 100%;
+      object-fit: cover;
+    }
+    .fade-out {
+      animation: fadeOut 1s forwards;
+    }
+    @keyframes fadeOut {
+      from { opacity: 1; }
+      to { opacity: 0; visibility: hidden; }
+    }
+
+    /* 🔹 Signup form */
+    .signup-container {
+      background: #fff;
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.25);
+      width: 100%; max-width: 420px;
+      text-align: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+      position: relative;
+      z-index: 10;
+    }
+    .signup-container.show { opacity: 1; }
+    .signup-container h1 {
+      font-size: 26px; margin-bottom: 20px; color: #333; font-weight: 700;
+    }
+    .signup-container input {
+      width: 100%; padding: 12px; margin: 12px 0;
+      border: 1px solid #ccc; border-radius: 10px; font-size: 16px;
+    }
+    .signup-container button {
+      width: 100%; padding: 12px; margin: 15px 0;
+      border: none; border-radius: 10px;
+      background: linear-gradient(135deg, #36d1dc, #5b86e5);
+      color: white; font-size: 16px; cursor: pointer;
+      font-weight: 600; transition: 0.3s;
+    }
+    .signup-container button:hover { transform: scale(1.05); }
+    .google-btn { background: linear-gradient(135deg, #db4437, #c1351d) !important; }
+    .divider {
+      margin: 20px 0; font-size: 14px; color: #777; position: relative;
+    }
+    .divider::before, .divider::after {
+      content: ""; position: absolute; top: 50%;
+      width: 40%; height: 1px; background: #ccc;
+    }
+    .divider::before { left: 0; } .divider::after { right: 0; }
+
+    /* 🌿 Vine animations */
+    svg {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .vine {
+      stroke: #2ecc71;
+      stroke-width: 3;
+      fill: none;
+      stroke-dasharray: 1000;
+      stroke-dashoffset: 1000;
+      animation: drawVine 6s linear forwards;
+    }
+    @keyframes drawVine {
+      to { stroke-dashoffset: 0; }
+    }
+    .leaf {
+      fill: #27ae60;
+      opacity: 0;
+      transform-origin: center;
+      transform-box: fill-box;
+      animation: growLeaf 1s ease-out forwards;
+    }
+    @keyframes growLeaf {
+      from { opacity: 0; transform: scale(0); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* ✨ Verbs */
+    .verb {
+      position: absolute;
+      top: -60px;
+      left: 50%;
+      transform: translateX(-50%) scale(0.5);
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      opacity: 0;
+      animation: growVerb 5s ease-in-out forwards;
+      text-shadow: 0 0 15px #2ecc71;
+      z-index: 5;
+    }
+    @keyframes growVerb {
+      0% { top: -60px; opacity: 0; transform: translateX(-50%) scale(0.5); }
+      30% { top: 80px; opacity: 1; transform: translateX(-50%) scale(1.2); }
+      70% { top: 120px; transform: translateX(-50%) scale(1); }
+      100% { top: 160px; opacity: 0; }
+    }
+
+    /* 🍂 Falling leaves */
+    .falling-leaf {
+      position: absolute;
+      top: -50px;
+      font-size: 24px;
+      color: #2ecc71;
+      animation: fall 8s linear infinite;
+    }
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* 🌸 Glow particles */
+    .particle {
+      position: absolute;
+      width: 6px; height: 6px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      animation: floatParticle 6s linear infinite;
+    }
+    @keyframes floatParticle {
+      from { transform: translateY(100vh) scale(0.5); opacity: 0.6; }
+      to { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 🔹 Intro Video Overlay -->
+  <div id="intro">
+    <video id="intro-video" autoplay muted playsinline>
+      <source src="WELCOME-2 copy.mp4" type="video/mp4">
+      Your browser does not support the video tag.
+    </video>
+  </div>
+
+  <!-- 🌿 Vines with leaves -->
+  <svg viewBox="0 0 800 600">
+    <path class="vine" d="M 0 400 C 100 250, 200 450, 300 300" />
+    <path class="vine" d="M 800 400 C 700 450, 600 250, 500 350" />
+    <!-- 🍃 Leaves -->
+    <ellipse class="leaf" cx="120" cy="320" rx="12" ry="6" style="animation-delay:2s"/>
+    <ellipse class="leaf" cx="200" cy="370" rx="14" ry="7" style="animation-delay:3s"/>
+    <ellipse class="leaf" cx="260" cy="280" rx="10" ry="5" style="animation-delay:4s"/>
+    <ellipse class="leaf" cx="680" cy="350" rx="12" ry="6" style="animation-delay:2.5s"/>
+    <ellipse class="leaf" cx="600" cy="300" rx="14" ry="7" style="animation-delay:3.5s"/>
+    <ellipse class="leaf" cx="520" cy="380" rx="10" ry="5" style="animation-delay:4.5s"/>
+  </svg>
+
+  <!-- Signup Form -->
+  <div class="signup-container" id="signupBox">
+    <h1 id="titleText">Create Your Account</h1>
+    <form onsubmit="signup(event)">
+      <input type="text" id="emailPhone" placeholder="Email or Phone Number" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <button type="submit" id="signupBtn">Sign Up</button>
+    </form>
+    <div class="divider" id="orText">OR</div>
+    <button class="google-btn" id="googleBtn" onclick="googleSignup()">Continue with Google</button>
+  </div>
+
+  <!-- ✨ Verb container -->
+  <div id="verbContainer"></div>
+
+<script>
+  /* 🌍 Multilingual text */
+  const lang = localStorage.getItem('selectedLanguage') || 'en';
+  const translations = {
+    en: { title: "Create Your Account", emailPhone: "Email or Phone Number", password: "Password", signupBtn: "Sign Up", or: "OR", google: "Continue with Google" },
+    hi: { title: "अपना खाता बनाएं", emailPhone: "ईमेल या फ़ोन नंबर", password: "पासवर्ड", signupBtn: "साइन अप करें", or: "या", google: "Google से जारी रखें" },
+    kn: { title: "ನಿಮ್ಮ ಖಾತೆಯನ್ನು ರಚಿಸಿ", emailPhone: "ಇಮೇಲ್ ಅಥವಾ ಫೋನ್ ಸಂಖ್ಯೆ", password: "ಪಾಸ್ವರ್ಡ್", signupBtn: "ಸೈನ್ ಅಪ್ ಮಾಡಿ", or: "ಅಥವಾ", google: "Google ಮೂಲಕ ಮುಂದುವರಿಸಿ" }
+  };
+  if (translations[lang]) {
+    document.getElementById("titleText").innerText = translations[lang].title;
+    document.getElementById("emailPhone").placeholder = translations[lang].emailPhone;
+    document.getElementById("password").placeholder = translations[lang].password;
+    document.getElementById("signupBtn").innerText = translations[lang].signupBtn;
+    document.getElementById("orText").innerText = translations[lang].or;
+    document.getElementById("googleBtn").innerText = translations[lang].google;
+  }
+
+  function signup(event) {
+    event.preventDefault();
+    const emailPhone = document.getElementById('emailPhone').value;
+    localStorage.setItem('userEmail', emailPhone);
+    window.location.href = "role.html";
+  }
+  function googleSignup() {
+    localStorage.setItem('userEmail', "googleuser@gmail.com");
+    window.location.href = "role.html";
+  }
+
+  // 🔹 Handle intro video ending
+  const introVideo = document.getElementById("intro-video");
+  const intro = document.getElementById("intro");
+  const signupBox = document.getElementById("signupBox");
+  introVideo.onended = () => {
+    intro.classList.add("fade-out");
+    setTimeout(() => {
+      intro.style.display = "none";
+      signupBox.classList.add("show");
+    }, 1000);
+  };
+
+  /* ✨ Verbs sprouting */
+
+  let index = 0;
+  function showVerb() {
+    const div = document.createElement("div");
+    div.className = "verb";
+    div.innerText = verbs[index];
+    document.getElementById("verbContainer").appendChild(div);
+    setTimeout(() => div.remove(), 5000);
+    index = (index + 1) % verbs.length;
+  }
+  setInterval(showVerb, 2500);
+
+  /* 🍂 Falling leaves generator */
+  function createFallingLeaf() {
+    const leaf = document.createElement("div");
+    leaf.classList.add("falling-leaf");
+    leaf.innerText = "🍃";
+    leaf.style.left = Math.random() * window.innerWidth + "px";
+    leaf.style.animationDuration = (6 + Math.random() * 5) + "s";
+    document.body.appendChild(leaf);
+    setTimeout(() => leaf.remove(), 10000);
+  }
+  setInterval(createFallingLeaf, 1200);
+
+  /* 🌸 Glow particles */
+  function createParticle() {
+    const particle = document.createElement("div");
+    particle.classList.add("particle");
+    particle.style.left = Math.random() * window.innerWidth + "px";
+    particle.style.animationDuration = (4 + Math.random() * 4) + "s";
+    document.body.appendChild(particle);
+    setTimeout(() => particle.remove(), 7000);
+  }
+  setInterval(createParticle, 800);
+</script>
+</body>
+</html>
