@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Select Role</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Baloo 2', cursive; }
+    body, html {
+      height: 100%;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      display: flex; justify-content: center; align-items: center;
+    }
+    .role-container {
+      background: #fff; padding: 40px 30px; border-radius: 20px;
+      box-shadow: 0 12px 35px rgba(0,0,0,0.2);
+      width: 100%; max-width: 420px; text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .role-container h1 { font-size: 28px; margin-bottom: 20px; color: #222; font-weight: 700; }
+    .role-buttons { display: flex; flex-direction: column; gap: 15px; }
+    .role-buttons button {
+      padding: 14px; border: none; border-radius: 12px;
+      background: linear-gradient(135deg, #ff512f, #dd2476);
+      color: white; font-size: 18px; font-weight: 600;
+      cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+    }
+    .role-buttons button:hover { transform: scale(1.05); }
+    @keyframes fadeIn { from{opacity:0; transform: scale(0.95);} to{opacity:1; transform: scale(1);} }
+  </style>
+</head>
+<body>
+  <div class="role-container">
+    <h1 id="roleTitle">Select Your Role</h1>
+    <div class="role-buttons">
+      <button onclick="setRole('farmer')">🌱 Farmer</button>
+      <button onclick="setRole('manufacturer')">🏭 Manufacturer</button>
+      <button onclick="setRole('consumer')">👩‍🦰 Consumer</button>
+      <button onclick="setRole('official')">🏛️ Ministry Official</button>
+    </div>
+  </div>
+<script>
+  function setRole(role) {
+    localStorage.setItem("userRole", role);
+    window.location.href = "dashboard.html"; // placeholder
+  }
+</script>
+</body>
+</html>

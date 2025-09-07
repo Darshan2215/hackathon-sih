@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>User Dashboard</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    body, html {
+      height: 100%;
+      background: linear-gradient(to right, #36d1dc, #5b86e5);
+      display: flex; justify-content: center; align-items: center;
+    }
+    .dashboard-container {
+      background: #fff; padding: 40px 30px; border-radius: 15px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+      width: 100%; max-width: 600px; text-align: center;
+      animation: fadeIn 1s ease;
+    }
+    .dashboard-container h1 { font-size: 26px; margin-bottom: 20px; color: #333; }
+    .dashboard-container p { font-size: 16px; margin-bottom: 20px; color: #555; }
+    .actions {
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .actions button {
+      padding: 12px; border: none; border-radius: 8px;
+      background-color: #36d1dc; color: white; font-size: 16px;
+      cursor: pointer; transition: 0.3s;
+    }
+    .actions button:hover { background-color: #5b86e5; }
+    @keyframes fadeIn { from { opacity: 0; transform: scale(0.95);} to { opacity: 1; transform: scale(1);} }
+  </style>
+</head>
+<body>
+
+  <div class="dashboard-container">
+    <h1 id="dashboardTitle">Dashboard</h1>
+    <p id="dashboardDesc">Loading your personalized dashboard...</p>
+    <div class="actions" id="dashboardActions"></div>
+  </div>
+
+  <script>
+    // Get saved role
+    const role = localStorage.getItem("userRole") || "guest";
+
+    // Role-based dashboards
+    const dashboards = {
+      farmer: {
+        title: "🌱 Farmer Dashboard",
+        desc: "Welcome! Manage your crops, track weather, and connect with buyers.",
+        actions: ["Add Crop Details", "Check Weather", "View Market Prices"]
+      },
+      manufacturer: {
+        title: "🏭 Manufacturer Dashboard",
+        desc: "Manage production, track raw materials, and connect with farmers.",
+        actions: ["Add Product Batch", "View Raw Material Needs", "Connect with Farmers"]
+      },
+      consumer: {
+        title: "👩‍🦰 Consumer Dashboard",
+        desc: "Browse products, check quality reports, and place your orders.",
+        actions: ["Browse Products", "Check Food Quality", "Place Order"]
+      },
+      official: {
+        title: "🏛️ Ministry Dashboard",
+        desc: "Monitor supply chains, approve policies, and oversee reports.",
+        actions: ["View Reports", "Approve Policies", "Oversee Supply Chain"]
+      },
+      guest: {
+        title: "Guest Dashboard",
+        desc: "Please sign up and select a role to continue.",
+        actions: ["Go to Signup"]
+      }
+    };
+
+    // Load correct dashboard
+    const dashboard = dashboards[role] || dashboards.guest;
+
+    document.getElementById("dashboardTitle").innerText = dashboard.title;
+    document.getElementById("dashboardDesc").innerText = dashboard.desc;
+
+    const actionsContainer = document.getElementById("dashboardActions");
+    dashboard.actions.forEach(action => {
+      const btn = document.createElement("button");
+      btn.innerText = action;
+      btn.onclick = () => alert(`${action} clicked!`);
+      actionsContainer.appendChild(btn);
+    });
+  </script>
+
+</body>
+</html>
